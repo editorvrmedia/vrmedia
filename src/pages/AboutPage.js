@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Users, Play, Heart, Target, Eye } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { channels } from '../data/channels';
 
 const AboutPage = () => {
@@ -39,7 +40,12 @@ const AboutPage = () => {
   ];
 
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+    >
       <Helmet>
         <title>About VR Media Network - Our Story, Mission & Vision</title>
         <meta name="description" content="Learn about VR Media Network's mission to inspire, inform, and entertain through diverse YouTube channels. Discover our journey from culinary content to spiritual guidance." />
@@ -61,7 +67,12 @@ const AboutPage = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-vr-dark via-vr-darker to-vr-dark">
+      <motion.section 
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative py-20 bg-gradient-to-br from-vr-dark via-vr-darker to-vr-dark"
+      >
         <div className="container-custom">
           <div className="text-center">
             <h1 className="text-5xl md:text-6xl font-bold font-display text-white mb-6">
@@ -72,7 +83,7 @@ const AboutPage = () => {
             </p>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Main Content */}
       <section className="section-padding bg-vr-darker">
@@ -288,7 +299,7 @@ const AboutPage = () => {
           </div>
         </div>
       </section>
-    </>
+    </motion.div>
   );
 };
 

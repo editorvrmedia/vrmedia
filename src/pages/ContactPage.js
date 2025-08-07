@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Mail, Phone, MapPin, Send, Youtube, Instagram, Facebook, Twitter } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -60,7 +61,12 @@ const ContactPage = () => {
   ];
 
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+    >
       <Helmet>
         <title>Contact Us - VR Media Network</title>
         <meta name="description" content="Get in touch with VR Media Network. We'd love to hear from you about collaborations, feedback, or general inquiries." />
@@ -72,7 +78,12 @@ const ContactPage = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="pt-24 pb-16 bg-vr-darker">
+      <motion.section 
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="pt-24 pb-16 bg-vr-darker"
+      >
         <div className="container-custom">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold font-display text-white mb-6">
@@ -84,7 +95,7 @@ const ContactPage = () => {
             </p>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Contact Form & Info */}
       <section className="section-padding bg-vr-dark">
@@ -358,7 +369,7 @@ const ContactPage = () => {
           </a>
         </div>
       </section>
-    </>
+    </motion.div>
   );
 };
 

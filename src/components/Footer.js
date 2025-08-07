@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Youtube, Instagram, Facebook, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { channels } from '../data/channels';
 
 const Footer = () => {
@@ -57,16 +58,26 @@ const Footer = () => {
               
               {/* Social Links */}
               <div className="flex space-x-4">
-                {socialLinks.map((social) => (
-                  <a
+                {socialLinks.map((social, index) => (
+                  <motion.a
                     key={social.name}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    whileHover={{ scale: 1.1, y: -2 }}
+                    whileTap={{ scale: 0.9 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
                     className="p-2 bg-gray-800 rounded-lg text-gray-400 hover:text-white hover:bg-gray-700 transition-colors duration-200"
                   >
-                    <social.icon size={20} />
-                  </a>
+                    <motion.div
+                      whileHover={{ rotate: 5 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <social.icon size={20} />
+                    </motion.div>
+                  </motion.a>
                 ))}
               </div>
             </div>

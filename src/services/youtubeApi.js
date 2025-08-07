@@ -143,55 +143,55 @@ export const fetchAllChannelStats = async () => {
       videoCount: 150,
       viewCount: 500000,
       formattedSubscribers: '9.7K',
-             latestVideo: {
-         videoId: 'dQw4w9WgXcQ',
-         title: 'VR Media Network - Latest Entertainment & Lifestyle Updates',
-         publishedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() // 2 days ago
-       }
+      latestVideo: {
+        videoId: 'jNQXAC9IVRw',
+        title: 'VR Media Network - Latest Entertainment & Lifestyle Updates | Celebrity News & Trends',
+        publishedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() // 2 days ago
+      }
     },
     'VR Religious': {
       subscriberCount: 2530,
       videoCount: 120,
       viewCount: 300000,
       formattedSubscribers: '2.5K',
-             latestVideo: {
-         videoId: 'dQw4w9WgXcQ',
-         title: 'VR Religious - Morning Bhajan & Spiritual Guidance',
-         publishedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString() // 1 day ago
-       }
+      latestVideo: {
+        videoId: '9bZkp7q19f0',
+        title: 'VR Religious - Morning Bhajan & Spiritual Guidance | Daily Prayer Session',
+        publishedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString() // 1 day ago
+      }
     },
     'VR Kitchen': {
       subscriberCount: 1540,
       videoCount: 200,
       viewCount: 400000,
       formattedSubscribers: '1.5K',
-             latestVideo: {
-         videoId: 'dQw4w9WgXcQ',
-         title: 'VR Kitchen - Easy Homemade Biryani Recipe',
-         publishedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString() // 3 days ago
-       }
+      latestVideo: {
+        videoId: 'kJQP7kiw5Fk',
+        title: 'VR Kitchen - Easy Homemade Biryani Recipe | Step-by-Step Cooking Tutorial',
+        publishedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString() // 3 days ago
+      }
     },
     'VR Short Stories': {
       subscriberCount: 1700,
       videoCount: 80,
       viewCount: 250000,
       formattedSubscribers: '1.7K',
-             latestVideo: {
-         videoId: 'dQw4w9WgXcQ',
-         title: 'VR Short Stories - The Magic Garden Adventure',
-         publishedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString() // 5 days ago
-       }
+      latestVideo: {
+        videoId: 'ZZ5LpwO-An4',
+        title: 'VR Short Stories - The Magic Garden Adventure | Bedtime Story for Kids',
+        publishedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString() // 5 days ago
+      }
     },
     'VR Wellness': {
       subscriberCount: 128,
       videoCount: 50,
       viewCount: 75000,
       formattedSubscribers: '128',
-             latestVideo: {
-         videoId: 'dQw4w9WgXcQ',
-         title: 'VR Wellness - Morning Yoga & Meditation Session',
-         publishedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString() // 4 days ago
-       }
+      latestVideo: {
+        videoId: 'L_jWHffIx5E',
+        title: 'VR Wellness - Morning Yoga & Meditation Session | Complete Workout Routine',
+        publishedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString() // 4 days ago
+      }
     }
   };
 };

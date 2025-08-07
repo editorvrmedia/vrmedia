@@ -1,5 +1,6 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Play, Calendar } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const ChannelCard = ({ channel, isDetailed = false }) => {
   const {
@@ -12,11 +13,17 @@ const ChannelCard = ({ channel, isDetailed = false }) => {
     youtubeUrl,
     logo,
     banner,
-    content
+    content,
+    latestVideo
   } = channel;
 
   return (
-    <div 
+    <motion.div 
+      whileHover={{ 
+        scale: 1.02,
+        boxShadow: "0 20px 40px rgba(0, 0, 0, 0.3)"
+      }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
       className={`channel-card group relative overflow-hidden ${
         isDetailed ? 'col-span-1 lg:col-span-2' : ''
       }`}
@@ -66,6 +73,24 @@ const ChannelCard = ({ channel, isDetailed = false }) => {
           {description}
         </p>
 
+        {/* Latest Video Preview for regular cards */}
+        {!isDetailed && latestVideo && (
+          <div className="mb-4">
+            <div className="bg-gray-800 rounded-lg p-2">
+              <h5 className="text-xs text-gray-300 mb-1 line-clamp-1">
+                {latestVideo.title}
+              </h5>
+              <div className="flex items-center text-xs text-gray-400">
+                <Calendar size={10} className="mr-1" />
+                {new Date(latestVideo.publishedAt).toLocaleDateString('en-US', { 
+                  month: 'short', 
+                  day: 'numeric' 
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Content list for detailed view */}
         {isDetailed && (
           <div className="mb-6">
@@ -81,20 +106,59 @@ const ChannelCard = ({ channel, isDetailed = false }) => {
           </div>
         )}
 
+        {/* Latest Video for detailed view */}
+        {isDetailed && latestVideo && (
+          <div className="mb-4">
+            <h4 className="text-sm font-semibold text-white mb-2 flex items-center">
+              <Play size={14} className="mr-1" />
+              Latest Video
+            </h4>
+            <div className="bg-gray-800 rounded-lg p-3">
+              <h5 className="text-xs text-gray-300 mb-1 line-clamp-2">
+                {latestVideo.title}
+              </h5>
+              <div className="flex items-center text-xs text-gray-400 mb-2">
+                <Calendar size={12} className="mr-1" />
+                {new Date(latestVideo.publishedAt).toLocaleDateString('en-US', { 
+                  month: 'short', 
+                  day: 'numeric' 
+                })}
+              </div>
+              <div className="relative aspect-video bg-gray-700 rounded overflow-hidden">
+                <iframe
+                  src={`https://www.youtube.com/embed/${latestVideo.videoId}`}
+                  title={`Latest video from ${name}`}
+                  className="w-full h-full"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Subscribe Button */}
         <div className="text-center">
-          <a
+          <motion.a
             href={youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center space-x-2 px-4 py-2 bg-${accentColor} text-white font-semibold rounded-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 group-hover:animate-glow text-sm`}
+            whileHover={{ scale: 1.05, y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            className={`inline-flex items-center space-x-2 px-4 py-2 bg-${accentColor} text-white font-semibold rounded-lg hover:bg-opacity-90 transition-all duration-300 text-sm`}
           >
             <span>Subscribe</span>
-            <ExternalLink size={14} />
-          </a>
+            <motion.div
+              whileHover={{ x: 2 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ExternalLink size={14} />
+            </motion.div>
+          </motion.a>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

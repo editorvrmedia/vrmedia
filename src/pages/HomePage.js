@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { updateChannelSubscribers } from '../data/channels';
 import ChannelCard from '../components/ChannelCard';
 import { useYouTubeStats } from '../hooks/useYouTubeStats';
@@ -51,52 +52,141 @@ const HomePage = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-vr-dark via-vr-darker to-vr-dark overflow-hidden">
+      <motion.section 
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-vr-dark via-vr-darker to-vr-dark overflow-hidden"
+      >
         {/* Animated background elements */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-vr-red/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-vr-blue/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-vr-pink/10 rounded-full blur-3xl animate-pulse delay-500"></div>
+          <motion.div 
+            animate={{ 
+              scale: [1, 1.2, 1],
+              opacity: [0.1, 0.2, 0.1]
+            }}
+            transition={{ 
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="absolute top-20 left-10 w-72 h-72 bg-vr-red/10 rounded-full blur-3xl"
+          />
+          <motion.div 
+            animate={{ 
+              scale: [1, 1.3, 1],
+              opacity: [0.1, 0.15, 0.1]
+            }}
+            transition={{ 
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1
+            }}
+            className="absolute bottom-20 right-10 w-96 h-96 bg-vr-blue/10 rounded-full blur-3xl"
+          />
+          <motion.div 
+            animate={{ 
+              scale: [1, 1.1, 1],
+              opacity: [0.1, 0.18, 0.1]
+            }}
+            transition={{ 
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2
+            }}
+            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-vr-pink/10 rounded-full blur-3xl"
+          />
         </div>
 
         <div className="relative z-10 text-center px-4">
           <div className="mb-8">
-            <h1 className="text-5xl md:text-7xl font-bold font-display text-white mb-6 animate-fade-in">
+            <motion.h1 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-5xl md:text-7xl font-bold font-display text-white mb-6"
+            >
               VR Media Network
-            </h1>
-            <p className="text-2xl md:text-3xl text-gray-300 mb-8 animate-slide-up">
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="text-2xl md:text-3xl text-gray-300 mb-8"
+            >
               Creating Stories. Sharing Moments.
-            </p>
-            <p className="text-lg text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
+            </motion.p>
+            <motion.p 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              className="text-lg text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed"
+            >
               We manage multiple YouTube channels across diverse niches, bringing you quality content 
               that inspires, educates, and entertains audiences worldwide.
-            </p>
+            </motion.p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link to="/channels" className="btn-primary inline-flex items-center space-x-2">
-                <span>Explore Our Channels</span>
-                <ArrowRight size={20} />
-              </Link>
-              <button className="btn-secondary inline-flex items-center space-x-2">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            >
+              <motion.div
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Link to="/channels" className="btn-primary inline-flex items-center space-x-2">
+                  <span>Explore Our Channels</span>
+                  <ArrowRight size={20} />
+                </Link>
+              </motion.div>
+              <motion.button 
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="btn-secondary inline-flex items-center space-x-2"
+              >
                 <Play size={20} />
                 <span>Watch Our Story</span>
-              </button>
-            </div>
+              </motion.button>
+            </motion.div>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <motion.div 
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        >
           <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
+            <motion.div 
+              animate={{ opacity: [0.5, 1, 0.5] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-1 h-3 bg-white rounded-full mt-2"
+            />
           </div>
-        </div>
-      </section>
+        </motion.div>
+      </motion.section>
 
       {/* Channel Showcase Section */}
-      <section className="py-16 bg-vr-darker">
+      <motion.section 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="py-16 bg-vr-darker"
+      >
         <div className="container-custom">
-          <div className="text-center mb-12">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
             <h2 className="text-3xl md:text-4xl font-bold font-display text-white mb-4">
               Our Channels
             </h2>
@@ -104,53 +194,81 @@ const HomePage = () => {
               Discover our diverse collection of YouTube channels, each offering unique content 
               tailored to different interests and passions.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-            {updatedChannels.map((channel) => (
-              <ChannelCard key={channel.id} channel={channel} />
+            {updatedChannels.map((channel, index) => (
+              <motion.div
+                key={channel.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+              >
+                <ChannelCard channel={channel} />
+              </motion.div>
             ))}
           </div>
 
-          <div className="text-center mt-8">
-            <Link to="/channels" className="btn-secondary inline-flex items-center space-x-2">
-              <span>View All Channels</span>
-              <ArrowRight size={20} />
-            </Link>
-          </div>
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            viewport={{ once: true }}
+            className="text-center mt-8"
+          >
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link to="/channels" className="btn-secondary inline-flex items-center space-x-2">
+                <span>View All Channels</span>
+                <ArrowRight size={20} />
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Stats Section */}
-      <section className="section-padding bg-vr-dark">
+      <motion.section 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="section-padding bg-vr-dark"
+      >
         <div className="container-custom">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">5</div>
-              <div className="text-gray-400">YouTube Channels</div>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">
-                {loading ? '...' : formatNumber(totalSubscribers)}
-              </div>
-              <div className="text-gray-400">Total Subscribers</div>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">
-                {loading ? '...' : formatNumber(totalVideos)}
-              </div>
-              <div className="text-gray-400">Videos Created</div>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-white mb-2">
-                {loading ? '...' : formatNumber(totalViews)}
-              </div>
-              <div className="text-gray-400">Views Generated</div>
-            </div>
+            {[
+              { number: '5', label: 'YouTube Channels' },
+              { number: loading ? '...' : formatNumber(totalSubscribers), label: 'Total Subscribers' },
+              { number: loading ? '...' : formatNumber(totalVideos), label: 'Videos Created' },
+              { number: loading ? '...' : formatNumber(totalViews), label: 'Views Generated' }
+            ].map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.05 }}
+              >
+                <motion.div 
+                  className="text-3xl md:text-4xl font-bold text-white mb-2"
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 + 0.3, type: "spring", stiffness: 200 }}
+                  viewport={{ once: true }}
+                >
+                  {stat.number}
+                </motion.div>
+                <div className="text-gray-400">{stat.label}</div>
+              </motion.div>
+            ))}
           </div>
-          
         </div>
-      </section>
+      </motion.section>
     </>
   );
 };
