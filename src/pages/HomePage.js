@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
@@ -6,11 +6,7 @@ import { motion } from 'framer-motion';
 import { updateChannelSubscribers } from '../data/channels';
 import ChannelCard from '../components/ChannelCard';
 import StructuredData from '../components/StructuredData';
-import LazyLoadWrapper from '../components/LazyLoadWrapper';
 import { useYouTubeStats } from '../hooks/useYouTubeStats';
-
-// Lazy load heavy components
-const SEOContentSection = lazy(() => import('../components/SEOContentSection'));
 
 const HomePage = () => {
   const { channelStats, loading } = useYouTubeStats();
@@ -270,31 +266,7 @@ const HomePage = () => {
         </div>
       </motion.section>
 
-      {/* SEO Content Section - Lazy Loaded */}
-      <LazyLoadWrapper threshold={0.1}>
-        <Suspense fallback={
-          <div className="py-16 bg-vr-dark">
-            <div className="container-custom">
-              <div className="animate-pulse">
-                <div className="h-8 bg-gray-700 rounded mb-4 mx-auto w-3/4"></div>
-                <div className="h-4 bg-gray-700 rounded mb-8 mx-auto w-1/2"></div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {[1, 2, 3].map(i => (
-                    <div key={i} className="bg-vr-darker p-6 rounded-lg">
-                      <div className="h-6 bg-gray-700 rounded mb-4"></div>
-                      <div className="h-4 bg-gray-700 rounded mb-2"></div>
-                      <div className="h-4 bg-gray-700 rounded mb-2"></div>
-                      <div className="h-4 bg-gray-700 rounded mb-4"></div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        }>
-          <SEOContentSection />
-        </Suspense>
-      </LazyLoadWrapper>
+
 
       {/* Stats Section */}
       <motion.section 

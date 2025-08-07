@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Play, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SEOOptimizedImage from './SEOOptimizedImage';
 
@@ -12,7 +12,9 @@ const ChannelCard = memo(({ channel, isDetailed = false }) => {
     description,
     youtubeUrl,
     logo,
-    banner
+    banner,
+    latestVideo,
+    content
   } = channel;
 
   return (
@@ -79,9 +81,74 @@ const ChannelCard = memo(({ channel, isDetailed = false }) => {
           {description}
         </p>
 
+        {/* Content list for detailed view */}
+        {isDetailed && content && (
+          <div className="mb-6">
+            <h4 className="text-sm font-semibold text-white mb-2">Content Includes:</h4>
+            <ul className="space-y-1">
+              {content.map((item, index) => (
+                <li key={index} className="text-sm text-gray-400 flex items-center">
+                  <span 
+                    className="w-1 h-1 rounded-full mr-2"
+                    style={{ backgroundColor: accentColorHex }}
+                  ></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
+        {/* Latest Video Preview for regular cards */}
+        {!isDetailed && latestVideo && (
+          <div className="mb-4">
+            <div className="bg-gray-800 rounded-lg p-2">
+              <h5 className="text-xs text-gray-300 mb-1 line-clamp-1">
+                {latestVideo.title}
+              </h5>
+              <div className="flex items-center text-xs text-gray-400">
+                <Calendar size={10} className="mr-1" />
+                {new Date(latestVideo.publishedAt).toLocaleDateString('en-US', { 
+                  month: 'short', 
+                  day: 'numeric' 
+                })}
+              </div>
+            </div>
+          </div>
+        )}
 
-
+        {/* Latest Video for detailed view */}
+        {isDetailed && latestVideo && (
+          <div className="mb-4">
+            <h4 className="text-sm font-semibold text-white mb-2 flex items-center">
+              <Play size={14} className="mr-1" />
+              Latest Video
+            </h4>
+            <div className="bg-gray-800 rounded-lg p-3">
+              <h5 className="text-xs text-gray-300 mb-1 line-clamp-2">
+                {latestVideo.title}
+              </h5>
+              <div className="flex items-center text-xs text-gray-400 mb-2">
+                <Calendar size={12} className="mr-1" />
+                {new Date(latestVideo.publishedAt).toLocaleDateString('en-US', { 
+                  month: 'short', 
+                  day: 'numeric' 
+                })}
+              </div>
+              <div className="relative aspect-video bg-gray-700 rounded overflow-hidden">
+                <iframe
+                  src={`https://www.youtube.com/embed/${latestVideo.videoId}`}
+                  title={`Latest ${category} video from ${name} - ${latestVideo.title}`}
+                  className="w-full h-full"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Subscribe Button */}
         <div className="text-center">

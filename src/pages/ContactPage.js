@@ -42,13 +42,13 @@ const ContactPage = () => {
     {
       icon: Phone,
       title: "Phone",
-      value: "+1 (555) 123-4567",
-      link: "tel:+15551234567"
+      value: "+91 8754469694",
+      link: "tel:+918754469694"
     },
     {
       icon: MapPin,
       title: "Office",
-      value: "Los Angeles, CA",
+      value: "Chennai, Tamil Nadu",
       link: "#"
     }
   ];
@@ -243,11 +243,11 @@ const ContactPage = () => {
                 <div className="space-y-2 text-gray-300">
                   <div className="flex justify-between">
                     <span>Monday - Friday</span>
-                    <span>9:00 AM - 6:00 PM PST</span>
+                    <span>9:00 AM - 6:00 PM IST</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Saturday</span>
-                    <span>10:00 AM - 4:00 PM PST</span>
+                    <span>10:00 AM - 4:00 PM IST</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Sunday</span>
@@ -293,8 +293,8 @@ const ContactPage = () => {
               <h3 className="text-xl font-bold text-white mb-4">Our Location</h3>
               <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26430.393553120906!2d-118.43209796322542!3d34.090423494982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc04d6d147ab%3A0xd6c7c379fd081ed1!2sBeverly%20Hills%2C%20CA%2C%20USA!5e0!3m2!1sen!2s!4v1640995200000!5m2!1sen!2s"
-                  title="VR Media Network Office Location"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d497214.8258500001!2d79.786164!3d13.0826802!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0xf8c28feb10302ee!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1640995200000!5m2!1sen!2sin"
+                  title="VR Media Network Office Location - Chennai, Tamil Nadu"
                   className="w-full h-full"
                   frameBorder="0"
                   allowFullScreen
