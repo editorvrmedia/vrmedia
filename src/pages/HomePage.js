@@ -68,26 +68,26 @@ const HomePage = () => {
         
         {/* Schema.org JSON-LD for Homepage */}
         <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "name": "VR Media Network",
-          "url": "https://vr-media.in",
-          "description": "VR Media Network manages YouTube channels delivering engaging content in cinema, travel, lifestyle, and entertainment.",
-          "publisher": {
-            "@type": "Organization",
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
             "name": "VR Media Network",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://vr-media.in/logo.png"
+            "url": "https://vr-media.in",
+            "description": "VR Media Network manages YouTube channels delivering engaging content in cinema, travel, lifestyle, and entertainment.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "VR Media Network",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://vr-media.in/logo.png"
+              }
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://vr-media.in/search?q={search_term_string}",
+              "query-input": "required name=search_term_string"
             }
-          },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://vr-media.in/search?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
-        }
+          })}
         </script>
       </Helmet>
 
