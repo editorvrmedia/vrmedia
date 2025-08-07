@@ -33,7 +33,10 @@ const ChannelCard = memo(({ channel, isDetailed = false }) => {
       }}
     >
       {/* Glowing border effect */}
-      <div className={`absolute inset-0 rounded-xl bg-gradient-to-r from-${accentColor} to-${accentColor} opacity-0 group-hover:opacity-20 transition-opacity duration-300`}></div>
+      <div 
+        className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-20 transition-opacity duration-300"
+        style={{ background: `linear-gradient(to right, ${accentColorHex}, ${accentColorHex})` }}
+      ></div>
       
       {/* Background image for detailed view */}
       {isDetailed && (
@@ -64,7 +67,10 @@ const ChannelCard = memo(({ channel, isDetailed = false }) => {
           </div>
           <h3 className="text-lg font-bold text-white mb-2">{name}</h3>
           <div className="flex items-center justify-center space-x-2 mb-3">
-            <span className={`inline-block px-2 py-1 text-xs font-medium rounded-full bg-${accentColor} text-white`}>
+            <span 
+              className="inline-block px-2 py-1 text-xs font-medium rounded-full text-white"
+              style={{ backgroundColor: accentColorHex }}
+            >
               {category}
             </span>
             <span className="text-xs text-gray-400">{subscribers} subscribers</span>
@@ -101,7 +107,10 @@ const ChannelCard = memo(({ channel, isDetailed = false }) => {
             <ul className="space-y-1">
               {content.map((item, index) => (
                 <li key={index} className="text-sm text-gray-400 flex items-center">
-                  <span className={`w-1 h-1 rounded-full bg-${accentColor} mr-2`}></span>
+                  <span 
+                    className="w-1 h-1 rounded-full mr-2"
+                    style={{ backgroundColor: accentColorHex }}
+                  ></span>
                   {item}
                 </li>
               ))}
@@ -128,15 +137,15 @@ const ChannelCard = memo(({ channel, isDetailed = false }) => {
                 })}
               </div>
               <div className="relative aspect-video bg-gray-700 rounded overflow-hidden">
-                              <iframe
-                src={`https://www.youtube.com/embed/${latestVideo.videoId}`}
-                title={`Latest ${category} video from ${name} - ${latestVideo.title}`}
-                className="w-full h-full"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              ></iframe>
+                <iframe
+                  src={`https://www.youtube.com/embed/${latestVideo.videoId}`}
+                  title={`Latest ${category} video from ${name} - ${latestVideo.title}`}
+                  className="w-full h-full"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                ></iframe>
               </div>
             </div>
           </div>
@@ -150,7 +159,8 @@ const ChannelCard = memo(({ channel, isDetailed = false }) => {
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className={`inline-flex items-center space-x-2 px-4 py-2 bg-${accentColor} text-white font-semibold rounded-lg hover:bg-opacity-90 transition-all duration-300 text-sm`}
+            className="inline-flex items-center space-x-2 px-4 py-2 text-white font-semibold rounded-lg hover:bg-opacity-90 transition-all duration-300 text-sm"
+            style={{ backgroundColor: accentColorHex }}
           >
             <span>Subscribe</span>
             <motion.div
@@ -164,7 +174,7 @@ const ChannelCard = memo(({ channel, isDetailed = false }) => {
       </div>
     </motion.div>
   );
-};
+});
 
 ChannelCard.displayName = 'ChannelCard';
 export default ChannelCard;
