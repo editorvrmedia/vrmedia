@@ -2,21 +2,21 @@ export const channels = [
   {
     id: 1,
     name: "VR Media Network",
-    category: "Main Channel",
+    category: "Entertainment",
     accentColor: "vr-red",
     accentColorHex: "#FF2C2C",
     subscribers: "Loading...",
     youtubeUsername: "VRMediaNetwork.Official",
-    description: "Welcome to VR Media – your gateway to entertainment, celebrity insights, travel vlogs, public opinions, and the latest lifestyle trends. Stay connected to what's trending!",
+    description: "VR Media India's main entertainment channel featuring latest cinema updates, celebrity interviews 2025, travel vlogs, and lifestyle trends. Your premier destination for entertainment news and public opinions in India.",
     youtubeUrl: "https://www.youtube.com/@VRMediaNetwork.Official",
     logo: "/VRM Logo PNG.png",
     banner: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     latestVideo: null, // Will be populated by API
     content: [
-      "Entertainment and celebrity insights",
-      "Travel vlogs and adventures",
-      "Public opinions and discussions",
-      "Latest lifestyle trends"
+      "Latest cinema updates and movie news",
+      "Exclusive celebrity interviews 2025",
+      "Travel vlogs and lifestyle content",
+      "Public opinions and entertainment discussions"
     ]
   },
   {

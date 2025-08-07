@@ -1,6 +1,7 @@
 import React from 'react';
 import { ExternalLink, Play, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
+import SEOOptimizedImage from './SEOOptimizedImage';
 
 const ChannelCard = ({ channel, isDetailed = false }) => {
   const {
@@ -46,10 +47,12 @@ const ChannelCard = ({ channel, isDetailed = false }) => {
         {/* Header */}
         <div className="text-center mb-4">
           <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-800 flex items-center justify-center shadow-lg mx-auto mb-3">
-            <img 
+            <SEOOptimizedImage 
               src={logo} 
-              alt={`${name} logo`}
+              alt={`${name} - ${category} channel logo for entertainment and lifestyle content`}
               className="w-full h-full object-cover"
+              width={48}
+              height={48}
               onError={(e) => {
                 e.target.style.display = 'none';
                 e.target.nextSibling.style.display = 'flex';
@@ -125,14 +128,15 @@ const ChannelCard = ({ channel, isDetailed = false }) => {
                 })}
               </div>
               <div className="relative aspect-video bg-gray-700 rounded overflow-hidden">
-                <iframe
-                  src={`https://www.youtube.com/embed/${latestVideo.videoId}`}
-                  title={`Latest video from ${name}`}
-                  className="w-full h-full"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
+                              <iframe
+                src={`https://www.youtube.com/embed/${latestVideo.videoId}`}
+                title={`Latest ${category} video from ${name} - ${latestVideo.title}`}
+                className="w-full h-full"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+              ></iframe>
               </div>
             </div>
           </div>
