@@ -2,27 +2,20 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
-import { channels, updateChannelSubscribers } from '../data/channels';
+import { updateChannelSubscribers } from '../data/channels';
 import ChannelCard from '../components/ChannelCard';
 import { useYouTubeStats } from '../hooks/useYouTubeStats';
 
 const HomePage = () => {
-  const { channelStats, loading, error, usingFallback, refreshStats } = useYouTubeStats();
-  
-  console.log('HomePage: channelStats:', channelStats);
-  console.log('HomePage: loading:', loading);
-  console.log('HomePage: error:', error);
+  const { channelStats, loading } = useYouTubeStats();
   
   // Update channels with real API data
   const updatedChannels = updateChannelSubscribers(channelStats);
-  console.log('HomePage: updatedChannels:', updatedChannels);
   
   // Calculate total stats
   const totalSubscribers = Object.values(channelStats).reduce((sum, stats) => sum + (stats.subscriberCount || 0), 0);
   const totalVideos = Object.values(channelStats).reduce((sum, stats) => sum + (stats.videoCount || 0), 0);
   const totalViews = Object.values(channelStats).reduce((sum, stats) => sum + (stats.viewCount || 0), 0);
-  
-  console.log('HomePage: Total stats - Subscribers:', totalSubscribers, 'Videos:', totalVideos, 'Views:', totalViews);
 
   const formatNumber = (num) => {
     if (num >= 1000000) {

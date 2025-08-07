@@ -1,9 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
 import { ArrowRight, Play, Users, Video, Eye, Calendar } from 'lucide-react';
-import { channels, updateChannelSubscribers } from '../data/channels';
-import ChannelCard from '../components/ChannelCard';
+import { updateChannelSubscribers } from '../data/channels';
 import { useYouTubeStats } from '../hooks/useYouTubeStats';
 
 const ChannelsPage = () => {

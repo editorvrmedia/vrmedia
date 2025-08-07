@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Youtube, Instagram, Facebook, Twitter, Mail } from 'lucide-react';
+import { Youtube, Instagram, Facebook, Mail } from 'lucide-react';
 import { channels } from '../data/channels';
 
 const Footer = () => {
