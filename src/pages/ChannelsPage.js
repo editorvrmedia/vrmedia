@@ -5,7 +5,7 @@ import { updateChannelSubscribers } from '../data/channels';
 import { useYouTubeStats } from '../hooks/useYouTubeStats';
 
 const ChannelsPage = () => {
-  const { channelStats, loading, error } = useYouTubeStats();
+  const { channelStats, loading } = useYouTubeStats();
   
   // Update channels with real API data
   const updatedChannels = updateChannelSubscribers(channelStats);
