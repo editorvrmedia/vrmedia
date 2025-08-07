@@ -29,7 +29,7 @@ export const getChannelStats = async (channelId) => {
     console.log(`No stats found for channel ID: ${channelId}`);
     return null;
   } catch (error) {
-    console.error('Error fetching channel stats:', error);
+    // Silently handle API errors to avoid console spam
     return null;
   }
 };
@@ -68,7 +68,7 @@ export const getChannelIdFromUsername = async (username) => {
       
       console.log(`No channel found for username variation: ${variation}`);
     } catch (error) {
-      console.error(`Error searching for ${variation}:`, error);
+      // Silently handle API errors to avoid console spam
     }
   }
   
@@ -101,7 +101,7 @@ export const getLatestVideo = async (channelId) => {
     
     return null;
   } catch (error) {
-    console.error('Error fetching latest video:', error);
+    // Silently handle API errors to avoid console spam
     return null;
   }
 };

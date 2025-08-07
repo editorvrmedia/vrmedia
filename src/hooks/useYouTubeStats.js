@@ -22,7 +22,7 @@ export const useYouTubeStats = () => {
       
       setChannelStats(stats);
     } catch (err) {
-      console.error('Error fetching YouTube stats:', err);
+      // Silently handle errors to avoid console spam
       setError('Failed to load channel statistics');
     } finally {
       setLoading(false);
