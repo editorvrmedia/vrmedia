@@ -4,50 +4,48 @@ import { Helmet } from 'react-helmet-async';
 const StructuredData = ({ type, data }) => {
   const getStructuredData = () => {
     switch (type) {
-      case 'organization':
-        return {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "VR Media India",
-          "alternateName": "VR Media Network",
-          "url": "https://www.vr-media.in",
-          "logo": "https://www.vr-media.in/VRM%20Logo%20PNG.png",
-          "description": "VR Media India is your gateway to cinema news, travel vlogs, lifestyle trends, and celebrity content in India.",
-          "foundingDate": "2020",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "IN"
-          },
-          "sameAs": [
-            "https://www.youtube.com/@VRMediaNetwork.Official",
-            "https://www.youtube.com/@vrreligious",
-            "https://www.youtube.com/@vrkitchenchannel",
-            "https://www.youtube.com/@vrshortstories",
-            "https://www.youtube.com/@vrwellnesschannel"
-          ]
-        };
+             case 'organization':
+         return {
+           "@context": "https://schema.org",
+           "@type": "Organization",
+           "name": "VR Media Network",
+           "url": "https://vr-media.in/",
+           "logo": "https://vr-media.in/logo.png",
+           "description": "VR Media Network manages YouTube channels delivering engaging content in cinema, travel, lifestyle, and entertainment.",
+           "address": {
+             "@type": "PostalAddress",
+             "addressCountry": "IN"
+           },
+           "sameAs": [
+             "https://www.youtube.com/@VRMediaNetwork.Official",
+             "https://www.youtube.com/@vrreligious",
+             "https://www.youtube.com/@vrkitchenchannel",
+             "https://www.youtube.com/@vrshortstories",
+             "https://www.youtube.com/@vrwellnesschannel"
+           ]
+         };
       
-      case 'website':
-        return {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "name": "VR Media India",
-          "url": "https://www.vr-media.in",
-          "description": "VR Media India is your gateway to cinema news, travel vlogs, lifestyle trends, and celebrity content in India.",
-          "publisher": {
-            "@type": "Organization",
-            "name": "VR Media India",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://www.vr-media.in/VRM%20Logo%20PNG.png"
-            }
-          },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://www.vr-media.in/search?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
-        };
+             case 'website':
+         return {
+           "@context": "https://schema.org",
+           "@type": "WebSite",
+           "name": "VR Media Network",
+           "url": "https://vr-media.in",
+           "description": "VR Media Network manages YouTube channels delivering engaging content in cinema, travel, lifestyle, and entertainment.",
+           "publisher": {
+             "@type": "Organization",
+             "name": "VR Media Network",
+             "logo": {
+               "@type": "ImageObject",
+               "url": "https://vr-media.in/logo.png"
+             }
+           },
+           "potentialAction": {
+             "@type": "SearchAction",
+             "target": "https://vr-media.in/search?q={search_term_string}",
+             "query-input": "required name=search_term_string"
+           }
+         };
       
       case 'videoObject':
         return {
@@ -60,14 +58,14 @@ const StructuredData = ({ type, data }) => {
           "duration": data.duration,
           "contentUrl": data.videoUrl,
           "embedUrl": data.embedUrl,
-          "publisher": {
-            "@type": "Organization",
-            "name": "VR Media India",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://www.vr-media.in/VRM%20Logo%20PNG.png"
-            }
-          }
+                     "publisher": {
+             "@type": "Organization",
+             "name": "VR Media Network",
+             "logo": {
+               "@type": "ImageObject",
+               "url": "https://vr-media.in/logo.png"
+             }
+           }
         };
       
       case 'breadcrumbList':

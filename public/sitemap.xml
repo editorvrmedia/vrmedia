@@ -7,28 +7,28 @@
 <!-- VR Media India Sitemap - Entertainment Portal -->
 
 <url>
-  <loc>https://www.vr-media.in/</loc>
+  <loc>https://vr-media.in/</loc>
   <lastmod>2025-01-27T10:00:00+00:00</lastmod>
   <changefreq>daily</changefreq>
   <priority>1.0</priority>
 </url>
 
 <url>
-  <loc>https://www.vr-media.in/channels</loc>
+  <loc>https://vr-media.in/channels</loc>
   <lastmod>2025-01-27T10:00:00+00:00</lastmod>
   <changefreq>weekly</changefreq>
   <priority>0.8</priority>
 </url>
 
 <url>
-  <loc>https://www.vr-media.in/about</loc>
+  <loc>https://vr-media.in/about</loc>
   <lastmod>2025-01-27T10:00:00+00:00</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 
 <url>
-  <loc>https://www.vr-media.in/contact</loc>
+  <loc>https://vr-media.in/contact</loc>
   <lastmod>2025-01-27T10:00:00+00:00</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.5</priority>

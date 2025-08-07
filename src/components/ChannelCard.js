@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ExternalLink, Play, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SEOOptimizedImage from './SEOOptimizedImage';
 
-const ChannelCard = ({ channel, isDetailed = false }) => {
+const ChannelCard = memo(({ channel, isDetailed = false }) => {
   const {
     name,
     category,
@@ -166,4 +166,5 @@ const ChannelCard = ({ channel, isDetailed = false }) => {
   );
 };
 
+ChannelCard.displayName = 'ChannelCard';
 export default ChannelCard;

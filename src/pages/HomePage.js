@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
@@ -6,7 +6,11 @@ import { motion } from 'framer-motion';
 import { updateChannelSubscribers } from '../data/channels';
 import ChannelCard from '../components/ChannelCard';
 import StructuredData from '../components/StructuredData';
+import LazyLoadWrapper from '../components/LazyLoadWrapper';
 import { useYouTubeStats } from '../hooks/useYouTubeStats';
+
+// Lazy load heavy components
+const SEOContentSection = lazy(() => import('../components/SEOContentSection'));
 
 const HomePage = () => {
   const { channelStats, loading } = useYouTubeStats();
@@ -34,30 +38,30 @@ const HomePage = () => {
       <StructuredData type="website" />
       <StructuredData type="organization" />
       <Helmet>
-        <title>VR Media India - Cinema Updates, Celebrity Interviews & Travel Vlogs</title>
-        <meta name="description" content="VR Media India - Your gateway to latest cinema updates, celebrity interviews 2025, travel vlogs, lifestyle trends and entertainment news. Leading entertainment portal in India." />
-        <meta name="keywords" content="VR Media India, latest movie updates, celebrity interviews 2025, travel and lifestyle blogs India, entertainment news portal, cinema updates, public opinions, lifestyle trends" />
-        <link rel="canonical" href="https://www.vr-media.in/" />
+        <title>VR Media Network – Creating Stories. Sharing Moments.</title>
+        <meta name="description" content="VR Media Network manages YouTube channels across entertainment, lifestyle, and travel, creating content that inspires, educates, and entertains." />
+        <meta name="keywords" content="VR Media, VR Media Network, entertainment YouTube, travel vlogs India, cinema updates, lifestyle content, YouTube channels India" />
+        <link rel="canonical" href="https://vr-media.in/" />
         
         {/* Open Graph */}
-        <meta property="og:title" content="VR Media India - Cinema Updates, Celebrity Interviews & Travel Vlogs" />
-        <meta property="og:description" content="Your gateway to latest cinema updates, celebrity interviews 2025, travel vlogs, lifestyle trends and entertainment news. Leading entertainment portal in India." />
+        <meta property="og:title" content="VR Media Network – Creating Stories. Sharing Moments." />
+        <meta property="og:description" content="Explore our network of YouTube channels across entertainment, lifestyle, cinema, travel vlogs, and more." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.vr-media.in/" />
-        <meta property="og:image" content="https://www.vr-media.in/og-image.jpg" />
-        <meta property="og:site_name" content="VR Media India" />
+        <meta property="og:url" content="https://vr-media.in/" />
+        <meta property="og:image" content="https://vr-media.in/og-image.jpg" />
+        <meta property="og:site_name" content="VR Media Network" />
         <meta property="og:locale" content="en_IN" />
         
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="VR Media India - Cinema Updates, Celebrity Interviews & Travel Vlogs" />
-        <meta name="twitter:description" content="Your gateway to latest cinema updates, celebrity interviews 2025, travel vlogs, lifestyle trends and entertainment news." />
-        <meta name="twitter:image" content="https://www.vr-media.in/twitter-image.jpg" />
+        <meta name="twitter:title" content="VR Media Network – Creating Stories. Sharing Moments." />
+        <meta name="twitter:description" content="VR Media creates engaging YouTube content across cinema, travel, lifestyle, and more." />
+        <meta name="twitter:image" content="https://vr-media.in/twitter-image.jpg" />
         <meta name="twitter:site" content="@VRMediaIndia" />
         
         {/* Additional SEO Meta Tags */}
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="author" content="VR Media India" />
+        <meta name="author" content="VR Media Network" />
         <meta name="language" content="English" />
         <meta name="geo.region" content="IN" />
         <meta name="geo.placename" content="India" />
@@ -67,20 +71,20 @@ const HomePage = () => {
         {
           "@context": "https://schema.org",
           "@type": "WebSite",
-          "name": "VR Media India",
-          "url": "https://www.vr-media.in",
-          "description": "VR Media India is your gateway to cinema news, travel vlogs, lifestyle trends, and celebrity content in India.",
+          "name": "VR Media Network",
+          "url": "https://vr-media.in",
+          "description": "VR Media Network manages YouTube channels delivering engaging content in cinema, travel, lifestyle, and entertainment.",
           "publisher": {
             "@type": "Organization",
-            "name": "VR Media India",
+            "name": "VR Media Network",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://www.vr-media.in/VRM%20Logo%20PNG.png"
+              "url": "https://vr-media.in/logo.png"
             }
           },
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://www.vr-media.in/search?q={search_term_string}",
+            "target": "https://vr-media.in/search?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         }
@@ -144,7 +148,7 @@ const HomePage = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-5xl md:text-7xl font-bold font-display text-white mb-6"
             >
-              VR Media India
+              VR Media Network
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0, y: 30 }}
@@ -152,7 +156,7 @@ const HomePage = () => {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-2xl md:text-3xl text-gray-300 mb-8"
             >
-              Cinema Updates • Celebrity Interviews • Travel Vlogs
+              Creating Stories. Sharing Moments.
             </motion.p>
             <motion.p 
               initial={{ opacity: 0, y: 30 }}
@@ -160,8 +164,7 @@ const HomePage = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="text-lg text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed"
             >
-              Your gateway to latest cinema updates, celebrity interviews 2025, travel vlogs, lifestyle trends 
-              and entertainment news. Leading entertainment portal in India with exclusive content and public opinions.
+              VR Media Network is a growing digital media brand managing YouTube channels in India. From cinema updates and celebrity interviews to immersive travel vlogs and lifestyle features, we create content that inspires, educates, and entertains audiences worldwide.
             </motion.p>
             
             <motion.div 
@@ -267,108 +270,31 @@ const HomePage = () => {
         </div>
       </motion.section>
 
-      {/* SEO Content Section */}
-      <motion.section 
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-        className="py-16 bg-vr-dark"
-      >
-        <div className="container-custom">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold font-display text-white mb-6">
-              Latest Entertainment News & Lifestyle Trends
-            </h2>
-            <p className="text-lg text-gray-300 max-w-4xl mx-auto mb-8">
-              Stay updated with the latest cinema updates, exclusive celebrity interviews 2025, 
-              trending travel vlogs, and lifestyle content from India's premier entertainment portal.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="bg-vr-darker p-6 rounded-lg"
-            >
-              <h3 className="text-xl font-bold text-white mb-4">Cinema Updates & Movie News</h3>
-              <p className="text-gray-300 mb-4">
-                Get the latest movie updates, box office collections, and cinema news from Bollywood 
-                and regional film industries. Stay ahead with exclusive insights and reviews.
-              </p>
-              <ul className="text-gray-400 text-sm space-y-2">
-                <li>• Latest movie releases and reviews</li>
-                <li>• Box office collections and trends</li>
-                <li>• Film industry insights and analysis</li>
-              </ul>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="bg-vr-darker p-6 rounded-lg"
-            >
-              <h3 className="text-xl font-bold text-white mb-4">Celebrity Interviews 2025</h3>
-              <p className="text-gray-300 mb-4">
-                Exclusive celebrity interviews featuring Bollywood stars, influencers, and 
-                entertainment personalities. Get behind-the-scenes insights and personal stories.
-              </p>
-              <ul className="text-gray-400 text-sm space-y-2">
-                <li>• Exclusive celebrity conversations</li>
-                <li>• Behind-the-scenes content</li>
-                <li>• Personal stories and insights</li>
-              </ul>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="bg-vr-darker p-6 rounded-lg"
-            >
-              <h3 className="text-xl font-bold text-white mb-4">Travel & Lifestyle Vlogs</h3>
-              <p className="text-gray-300 mb-4">
-                Explore India and beyond through our travel vlogs and lifestyle content. 
-                Discover trending destinations, food experiences, and lifestyle trends.
-              </p>
-              <ul className="text-gray-400 text-sm space-y-2">
-                <li>• Travel destinations and guides</li>
-                <li>• Food and culinary experiences</li>
-                <li>• Lifestyle trends and tips</li>
-              </ul>
-            </motion.div>
+      {/* SEO Content Section - Lazy Loaded */}
+      <LazyLoadWrapper threshold={0.1}>
+        <Suspense fallback={
+          <div className="py-16 bg-vr-dark">
+            <div className="container-custom">
+              <div className="animate-pulse">
+                <div className="h-8 bg-gray-700 rounded mb-4 mx-auto w-3/4"></div>
+                <div className="h-4 bg-gray-700 rounded mb-8 mx-auto w-1/2"></div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {[1, 2, 3].map(i => (
+                    <div key={i} className="bg-vr-darker p-6 rounded-lg">
+                      <div className="h-6 bg-gray-700 rounded mb-4"></div>
+                      <div className="h-4 bg-gray-700 rounded mb-2"></div>
+                      <div className="h-4 bg-gray-700 rounded mb-2"></div>
+                      <div className="h-4 bg-gray-700 rounded mb-4"></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Public Opinions & Entertainment Discussions
-            </h3>
-            <p className="text-gray-300 max-w-3xl mx-auto">
-              Join the conversation with our public opinions section featuring trending topics, 
-              entertainment discussions, and community engagement on the latest lifestyle trends 
-              and entertainment news in India.
-            </p>
-          </motion.div>
-        </div>
-      </motion.section>
+        }>
+          <SEOContentSection />
+        </Suspense>
+      </LazyLoadWrapper>
 
       {/* Stats Section */}
       <motion.section 

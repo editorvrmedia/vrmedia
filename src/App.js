@@ -8,6 +8,7 @@ import HomePage from './pages/HomePage';
 import ChannelsPage from './pages/ChannelsPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import ErrorBoundary from './components/ErrorBoundary';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -26,17 +27,19 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <HelmetProvider>
-      <Router>
-        <div className="min-h-screen bg-vr-dark">
-          <Navbar />
-          <main>
-            <AnimatedRoutes />
-          </main>
-          <Footer />
-        </div>
-      </Router>
-    </HelmetProvider>
+    <ErrorBoundary>
+      <HelmetProvider>
+        <Router>
+          <div className="min-h-screen bg-vr-dark">
+            <Navbar />
+            <main>
+              <AnimatedRoutes />
+            </main>
+            <Footer />
+          </div>
+        </Router>
+      </HelmetProvider>
+    </ErrorBoundary>
   );
 }
 
