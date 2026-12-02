@@ -1,11 +1,11 @@
 import React from 'react';
 
 const LOGOS = [
-  { x: 9.7, y: 20.0, s: 10.3, r: -12, src: '/logos/kitchen.png' },
-  { x: 34.9, y: 18.3, s: 11.5, r: -6, src: '/logos/religious.png' },
-  { x: 53.0, y: 13.7, s: 12.7, r: 0, src: '/logos/vrm.png' },
-  { x: 68.2, y: 20.0, s: 11.5, r: 8, src: '/logos/shortstories.png' },
-  { x: 90.9, y: 20.0, s: 10.3, r: 10, src: '/logos/wellness.png' },
+  { x: 9.7, y: 20.0, s: 10.3, r: -12, src: '/logos/kitchen.png', href: 'https://www.youtube.com/@vrmediakitchenchannel' },
+  { x: 34.9, y: 18.3, s: 11.5, r: -6, src: '/logos/religious.png', href: 'https://www.youtube.com/@vrmediareligious' },
+  { x: 53.0, y: 13.7, s: 12.7, r: 0, src: '/logos/vrm.png', href: 'https://www.youtube.com/@VRMediaNetwork.Official' },
+  { x: 68.2, y: 20.0, s: 11.5, r: 8, src: '/logos/shortstories.png', href: 'https://www.youtube.com/@vrshortstories' },
+  { x: 90.9, y: 20.0, s: 10.3, r: 10, src: '/logos/wellness.png', href: 'https://www.youtube.com/@vrwellnesschannel' },
 ];
 
 function App() {
@@ -28,18 +28,21 @@ function App() {
       <div className="relative mt-6 w-full max-w-3xl select-none">
         <img src="/hero-lens.png" alt="Camera lens" className="w-full" />
         {LOGOS.map((l, i) => (
-          <img
+          <a
             key={i}
-            src={l.src}
-            alt=""
-            className="absolute rounded-2xl bg-white shadow-lg"
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute block"
             style={{
               left: `${l.x}%`,
               top: `${l.y}%`,
               width: `${l.s}%`,
               transform: `translate(-50%, -50%) rotate(${l.r}deg)`,
             }}
-          />
+          >
+            <img src={l.src} alt="" className="w-full rounded-2xl bg-white shadow-lg transition-transform hover:scale-110" />
+          </a>
         ))}
       </div>
     </div>
