@@ -1,11 +1,11 @@
 import React from 'react';
 
 const LOGOS = [
-  { x: 9.7, y: 20.0, s: 10.3, r: -12, src: '/logos/kitchen.png', href: 'https://www.youtube.com/@vrmediakitchenchannel' },
-  { x: 34.9, y: 18.3, s: 11.5, r: -6, src: '/logos/religious.png', href: 'https://www.youtube.com/@vrmediareligious' },
-  { x: 53.0, y: 13.7, s: 12.7, r: 0, src: '/logos/vrm.png', href: 'https://www.youtube.com/@VRMediaNetwork.Official' },
-  { x: 68.2, y: 20.0, s: 11.5, r: 8, src: '/logos/shortstories.png', href: 'https://www.youtube.com/@vrshortstories' },
-  { x: 90.9, y: 20.0, s: 10.3, r: 10, src: '/logos/wellness.png', href: 'https://www.youtube.com/@vrwellnesschannel' },
+  { x: 7.9, y: 20.0, s: 12, r: -12, src: '/logos/kitchen.png', href: 'https://www.youtube.com/@vrmediakitchenchannel' },
+  { x: 34.9, y: 17.0, s: 12, r: -6, src: '/logos/religious.png', href: 'https://www.youtube.com/@vrmediareligious' },
+  { x: 53.0, y: 12.5, s: 12, r: 0, src: '/logos/vrm.png', href: 'https://www.youtube.com/@VRMediaNetwork.Official' },
+  { x: 68.2, y: 18.7, s: 12, r: 8, src: '/logos/shortstories.png', href: 'https://www.youtube.com/@vrshortstories' },
+  { x: 91.9, y: 17.5, s: 12, r: 10, src: '/logos/wellness.png', href: 'https://www.youtube.com/@vrwellnesschannel' },
 ];
 
 function App() {
@@ -41,7 +41,7 @@ function App() {
               transform: `translate(-50%, -50%) rotate(${l.r}deg)`,
             }}
           >
-            <img src={l.src} alt="" className="w-full rounded-2xl bg-white shadow-lg transition-transform hover:scale-110" />
+            <img src={l.src} alt="" className="aspect-square w-full rounded-[22%] object-cover shadow-[0_8px_20px_rgba(0,0,0,0.25)] ring-1 ring-black/5 transition-transform hover:scale-110" />
           </a>
         ))}
       </div>
