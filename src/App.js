@@ -1,13 +1,11 @@
 import React from 'react';
 
 const LOGOS = [
-  { x: 7.5, y: 21.7, s: 10.3, r: -12, src: '/logos/kitchen.png' },
-  { x: 19.2, y: 10.8, s: 9.7, r: 6, src: '/logos/religious.png' },
-  { x: 34.9, y: 18.3, s: 11.5, r: -6, src: '/logos/wellness.png' },
-  { x: 53.0, y: 14.7, s: 10.3, r: 4, src: '/logos/kitchen.png' },
-  { x: 68.2, y: 21.7, s: 11.5, r: 10, src: '/logos/religious.png' },
-  { x: 79.2, y: 10.0, s: 9.9, r: -4, src: '/logos/wellness.png' },
-  { x: 92.1, y: 21.7, s: 10.3, r: 8, src: '/logos/kitchen.png' },
+  { x: 9.7, y: 20.0, s: 10.3, r: -12, src: '/logos/kitchen.png' },
+  { x: 34.9, y: 18.3, s: 11.5, r: -6, src: '/logos/religious.png' },
+  { x: 53.0, y: 13.7, s: 12.7, r: 0, src: '/logos/vrm.png' },
+  { x: 68.2, y: 20.0, s: 11.5, r: 8, src: '/logos/shortstories.png' },
+  { x: 90.9, y: 20.0, s: 10.3, r: 10, src: '/logos/wellness.png' },
 ];
 
 function App() {
@@ -24,7 +22,7 @@ function App() {
         Meet VR Media Network,
       </h1>
       <p className="mt-3 text-center text-base md:text-lg">
-        and discover connections you didn’t know existed.
+        stories, food, faith and wellness — media made for every moment.
       </p>
 
       <div className="relative mt-6 w-full max-w-3xl select-none">
