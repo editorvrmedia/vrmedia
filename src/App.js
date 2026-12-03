@@ -1,11 +1,11 @@
 import React from 'react';
 
 const LOGOS = [
-  { x: 14, y: 20, s: 9.6, r: -12, src: '/logos/kitchen.png', href: 'https://www.youtube.com/@vrmediakitchenchannel' },
-  { x: 32, y: 12, s: 9.6, r: 6, src: '/logos/wellness.png', href: 'https://www.youtube.com/@vrwellnesschannel' },
-  { x: 50, y: 15, s: 9.6, r: 0, src: '/logos/vrm.png', href: 'https://www.youtube.com/@VRMediaNetwork.Official' },
-  { x: 68, y: 12, s: 9.6, r: -6, src: '/logos/religious.png', href: 'https://www.youtube.com/@vrmediareligious' },
-  { x: 86, y: 20, s: 9.6, r: 12, src: '/logos/shortstories.png', href: 'https://www.youtube.com/@vrshortstories' },
+  { x: 14, y: 20, s: 9.6, r: -12, src: '/logos/kitchen.png', name: 'VR Media Kitchen', href: 'https://www.youtube.com/@vrmediakitchenchannel' },
+  { x: 32, y: 12, s: 9.6, r: 6, src: '/logos/wellness.png', name: 'VR Wellness', href: 'https://www.youtube.com/@vrwellnesschannel' },
+  { x: 50, y: 15, s: 9.6, r: 0, src: '/logos/vrm.png', name: 'VR Media Network', href: 'https://www.youtube.com/@VRMediaNetwork.Official' },
+  { x: 68, y: 12, s: 9.6, r: -6, src: '/logos/religious.png', name: 'VR Religious', href: 'https://www.youtube.com/@vrmediareligious' },
+  { x: 86, y: 20, s: 9.6, r: 12, src: '/logos/shortstories.png', name: 'VR Short Stories', href: 'https://www.youtube.com/@vrshortstories' },
 ];
 
 function App() {
@@ -41,10 +41,20 @@ function App() {
               transform: `translate(-50%, -50%) rotate(${l.r}deg)`,
             }}
           >
-            <img src={l.src} alt="" className="w-full rounded-2xl bg-white shadow-lg transition-transform hover:scale-110" />
+            <img src={l.src} alt={l.name} className="w-full rounded-2xl bg-white shadow-lg transition-transform hover:scale-110" />
           </a>
         ))}
       </div>
+
+      <ul className="mt-6 mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm md:text-base font-medium">
+        {LOGOS.map((l) => (
+          <li key={l.href}>
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+              {l.name}
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

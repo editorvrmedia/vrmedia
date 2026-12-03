@@ -13,25 +13,4 @@
   <priority>1.0</priority>
 </url>
 
-<url>
-  <loc>https://vr-media.in/channels</loc>
-  <lastmod>2025-01-27T10:00:00+00:00</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.8</priority>
-</url>
-
-<url>
-  <loc>https://vr-media.in/about</loc>
-  <lastmod>2025-01-27T10:00:00+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.6</priority>
-</url>
-
-<url>
-  <loc>https://vr-media.in/contact</loc>
-  <lastmod>2025-01-27T10:00:00+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.5</priority>
-</url>
-
 </urlset>

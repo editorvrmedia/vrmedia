@@ -8,5 +8,42 @@
   "buildCommand": "npm ci && npm run build",
   "outputDirectory": "build",
   "framework": "create-react-app",
-  "installCommand": "npm ci"
+  "installCommand": "npm ci",
+  "redirects": [
+    {
+      "source": "/network",
+      "destination": "https://www.youtube.com/@VRMediaNetwork.Official",
+      "permanent": false
+    },
+    {
+      "source": "/kitchen",
+      "destination": "https://www.youtube.com/@vrmediakitchenchannel",
+      "permanent": false
+    },
+    {
+      "source": "/wellness",
+      "destination": "https://www.youtube.com/@vrwellnesschannel",
+      "permanent": false
+    },
+    {
+      "source": "/religious",
+      "destination": "https://www.youtube.com/@vrmediareligious",
+      "permanent": false
+    },
+    {
+      "source": "/short-stories",
+      "destination": "https://www.youtube.com/@vrshortstories",
+      "permanent": false
+    },
+    {
+      "source": "/channels",
+      "destination": "https://www.youtube.com/@VRMediaNetwork.Official",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "https://www.youtube.com/@VRMediaNetwork.Official",
+      "permanent": false
+    }
+  ]
 }
