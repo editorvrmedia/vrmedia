@@ -1,13 +1,11 @@
 import React from 'react';
 
 const LOGOS = [
-  { x: 7.52, y: 21.83, s: 9.82, r: -15, src: '/logos/kitchen.png', href: 'https://www.youtube.com/@vrmediakitchenchannel' },
-  { x: 19.15, y: 11.17, s: 9.21, r: 5, src: '/logos/wellness.png', href: 'https://www.youtube.com/@vrwellnesschannel' },
-  { x: 34.79, y: 18.50, s: 9.94, r: -10, src: '/logos/religious.png', href: 'https://www.youtube.com/@vrmediareligious' },
-  { x: 52.85, y: 14.83, s: 9.21, r: 0, src: '/logos/vrm.png', href: 'https://www.youtube.com/@VRMediaNetwork.Official' },
-  { x: 68.24, y: 21.50, s: 9.70, r: 12, src: '/logos/shortstories.png', href: 'https://www.youtube.com/@vrshortstories' },
-  { x: 79.15, y: 10.00, s: 9.21, r: -5, src: '/logos/wellness.png', href: 'https://www.youtube.com/@vrwellnesschannel' },
-  { x: 92.12, y: 21.83, s: 9.45, r: 12, src: '/logos/kitchen.png', href: 'https://www.youtube.com/@vrmediakitchenchannel' },
+  { x: 14, y: 20, s: 9.6, r: -12, src: '/logos/kitchen.png', href: 'https://www.youtube.com/@vrmediakitchenchannel' },
+  { x: 32, y: 12, s: 9.6, r: 6, src: '/logos/wellness.png', href: 'https://www.youtube.com/@vrwellnesschannel' },
+  { x: 50, y: 15, s: 9.6, r: 0, src: '/logos/vrm.png', href: 'https://www.youtube.com/@VRMediaNetwork.Official' },
+  { x: 68, y: 12, s: 9.6, r: -6, src: '/logos/religious.png', href: 'https://www.youtube.com/@vrmediareligious' },
+  { x: 86, y: 20, s: 9.6, r: 12, src: '/logos/shortstories.png', href: 'https://www.youtube.com/@vrshortstories' },
 ];
 
 function App() {
