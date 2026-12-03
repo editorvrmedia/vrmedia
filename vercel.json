@@ -1,40 +1,9 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ],
   "buildCommand": "npm ci && npm run build",
   "outputDirectory": "build",
   "framework": "create-react-app",
   "installCommand": "npm ci",
   "redirects": [
-    {
-      "source": "/network",
-      "destination": "https://www.youtube.com/@VRMediaNetwork.Official",
-      "permanent": false
-    },
-    {
-      "source": "/kitchen",
-      "destination": "https://www.youtube.com/@vrmediakitchenchannel",
-      "permanent": false
-    },
-    {
-      "source": "/wellness",
-      "destination": "https://www.youtube.com/@vrwellnesschannel",
-      "permanent": false
-    },
-    {
-      "source": "/religious",
-      "destination": "https://www.youtube.com/@vrmediareligious",
-      "permanent": false
-    },
-    {
-      "source": "/short-stories",
-      "destination": "https://www.youtube.com/@vrshortstories",
-      "permanent": false
-    },
     {
       "source": "/channels",
       "destination": "https://www.youtube.com/@VRMediaNetwork.Official",
@@ -44,6 +13,33 @@
       "source": "/about",
       "destination": "https://www.youtube.com/@VRMediaNetwork.Official",
       "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | VR Media Network</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;font-family:system-ui,sans-serif;color:#fff;background:#0b0b0d}
+.tv{position:relative;width:min(560px,100%);aspect-ratio:4/3;border:16px solid #26262b;border-radius:36px;overflow:hidden;background:#111;box-shadow:0 0 80px #e0242444,0 30px 60px #000}
+.tv::before{content:"";position:absolute;inset:-50%;background:repeating-radial-gradient(circle at 17% 32%,#fff 0 .6px,transparent .8px 3px);opacity:.18;animation:noise .4s steps(4) infinite}
+.tv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#0007 3px 5px);pointer-events:none}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{margin:0;font:800 clamp(5rem,22vw,9rem)/1 monospace;text-shadow:4px 0 #ff2c2c,-4px 0 #2cf0ff;animation:glitch 2.5s infinite}
+.screen p{margin:8px 0 0;letter-spacing:.4em;font-family:monospace;background:#000;padding:6px 12px}
+nav{display:flex;width:min(560px,100%);flex-wrap:wrap;justify-content:center}
+nav a{flex:1 1 100px;padding:36px 6px 10px;background:var(--c);color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;transition:padding .2s}
+nav a:hover,nav a:focus-visible{padding-top:52px}
+.home{background:#fff;color:#000;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:600}
+@keyframes noise{25%{transform:translate(6%,-4%)}50%{transform:translate(-5%,7%)}75%{transform:translate(3%,5%)}}
+@keyframes glitch{92%{transform:none}94%{transform:translate(-8px,2px) skewX(12deg)}96%{transform:translate(8px,-2px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="tv"><div class="screen"><h1>404</h1><p>NO SIGNAL</p></div></div>
+<p>This page went off air. Pick another channel:</p>
+<nav><a href="/network" style="--c:#e02424"><span>Network</span></a><a href="/kitchen" style="--c:#e08a00"><span>Kitchen</span></a><a href="/wellness" style="--c:#12a089"><span>Wellness</span></a><a href="/religious" style="--c:#6d3fd1"><span>Religious</span></a><a href="/short-stories" style="--c:#e0486a"><span>Short Stories</span></a></nav>
+<a class="home" href="/">Back to home</a>
+</body>
+</html>
