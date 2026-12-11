@@ -67,6 +67,16 @@ function App() {
             ))}
           </ul>
         </section>
+
+        <section className="mt-16 w-full max-w-3xl" aria-labelledby="about-heading">
+          <h2 id="about-heading" className="text-center text-2xl md:text-3xl font-bold">About VR Media Network</h2>
+          <p className="mt-4 text-base">
+            VR Media Network is a media house based in Chennai, Tamil Nadu, India. We run five YouTube channels, each focused on a different area: cinema and entertainment, food, faith, wellness and short stories. Every channel is linked from this website, vr-media.in.
+          </p>
+          <p className="mt-4 text-base">
+            Viewers across Tamil Nadu and India can follow each channel on YouTube. VR Media Network is not related to virtual reality technology; the name refers only to this media brand. Company, press and brand information is on our <a href="/about" className="underline">About and press page</a>.
+          </p>
+        </section>
       </main>
 
       <footer className="mt-16 mb-8 text-center text-sm text-neutral-600">
