@@ -25,6 +25,16 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Apple search (Siri, Spotlight, Safari) and Apple Intelligence training opt-out
+User-agent: Applebot
+Allow: /
+
 # Google's AI control token. Blocking it does not remove pages from Google Search.
 User-agent: Google-Extended
 Allow: /
