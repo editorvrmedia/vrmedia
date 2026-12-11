@@ -9,68 +9,148 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#121212" />
     <meta name="google-site-verification" content="E3QPyoDg0nXOB0SoBLUpyWqX0g9teTLeVla68CfXoY4" />
-    
+
     <!-- Primary Meta Tags -->
-    <meta name="title" content="VR Media Network – Creating Stories. Sharing Moments.">
-    <meta name="description" content="VR Media Network manages YouTube channels across entertainment, lifestyle, and travel, creating content that inspires, educates, and entertains." />
-    <meta name="keywords" content="VR Media, VR Media Network, entertainment YouTube, travel vlogs India, cinema updates, lifestyle content, YouTube channels India" />
+    <title>VR Media Network | Chennai's Digital &amp; Broadcast Media House</title>
+    <meta name="description" content="VR Media Network, a Chennai, Tamil Nadu media house, runs YouTube channels in entertainment, food, faith, wellness and short stories. Not Virtual Reality." />
+    <meta name="keywords" content="VR Media Network, VR Media, Chennai media house, Tamil Nadu media, YouTube channels India, digital media Chennai, broadcast media Chennai" />
     <meta name="author" content="VR Media Network" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://vr-media.in/" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://vr-media.in/">
-    <meta property="og:title" content="VR Media Network – Creating Stories. Sharing Moments.">
-    <meta property="og:description" content="Explore our network of YouTube channels across entertainment, lifestyle, cinema, travel vlogs, and more.">
-    <meta property="og:image" content="https://vr-media.in/og-image.jpg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vr-media.in/" />
+    <meta property="og:title" content="VR Media Network | Chennai's Digital &amp; Broadcast Media House" />
+    <meta property="og:description" content="VR Media Network, a Chennai, Tamil Nadu media house, runs YouTube channels in entertainment, food, faith, wellness and short stories." />
+    <meta property="og:image" content="https://vr-media.in/logos/vrm.png" />
     <meta property="og:site_name" content="VR Media Network" />
     <meta property="og:locale" content="en_IN" />
-    
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://vr-media.in/">
-    <meta property="twitter:title" content="VR Media Network – Creating Stories. Sharing Moments.">
-    <meta property="twitter:description" content="VR Media creates engaging YouTube content across cinema, travel, lifestyle, and more.">
-    <meta property="twitter:image" content="https://vr-media.in/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://vr-media.in/" />
+    <meta name="twitter:title" content="VR Media Network | Chennai's Digital &amp; Broadcast Media House" />
+    <meta name="twitter:description" content="VR Media Network, a Chennai, Tamil Nadu media house, runs YouTube channels in entertainment, food, faith, wellness and short stories." />
+    <meta name="twitter:image" content="https://vr-media.in/logos/vrm.png" />
     <meta name="twitter:site" content="@VRMediaIndia" />
-    
-    <!-- Schema.org JSON-LD -->
+
+    <!-- Schema.org JSON-LD: entity graph (static, so crawlers read it without running JS) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "VR Media Network",
-      "url": "https://vr-media.in/",
-      "logo": "https://vr-media.in/favicon-192.png", 
-      "sameAs": [
-        "https://www.youtube.com/@VRMediaNetwork.Official",
-        "https://www.youtube.com/@vrmediareligious",
-        "https://www.youtube.com/@vrmediakitchenchannel",
-        "https://www.youtube.com/@vrshortstories",
-        "https://www.youtube.com/@vrwellnesschannel"
-      ],
-      "description": "VR Media Network manages YouTube channels delivering engaging content in cinema, travel, lifestyle, and entertainment.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "IN"
-      }
+      "@graph": [
+        {
+          "@type": "NewsMediaOrganization",
+          "@id": "https://vr-media.in/#organization",
+          "name": "VR Media Network",
+          "alternateName": "VR Media",
+          "url": "https://vr-media.in/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://vr-media.in/#logo",
+            "url": "https://vr-media.in/logos/vrm.png",
+            "width": 1136,
+            "height": 1136
+          },
+          "image": { "@id": "https://vr-media.in/#logo" },
+          "description": "VR Media Network is a media house network based in Chennai, Tamil Nadu, India. It runs YouTube channels in cinema and entertainment, food, faith, wellness and short stories. It is not related to virtual reality.",
+          "location": {
+            "@type": "Place",
+            "name": "Chennai, Tamil Nadu, India",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Chennai",
+              "addressRegion": "Tamil Nadu",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 13.0827,
+              "longitude": 80.2707
+            }
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Chennai",
+            "addressRegion": "Tamil Nadu",
+            "addressCountry": "IN"
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Chennai" },
+            { "@type": "State", "name": "Tamil Nadu" },
+            { "@type": "Country", "name": "India" }
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "press",
+            "url": "https://vr-media.in/about",
+            "availableLanguage": ["English", "Tamil"]
+          },
+          "sameAs": [
+            "https://www.youtube.com/@VRMediaNetwork.Official",
+            "https://www.youtube.com/@vrmediakitchenchannel",
+            "https://www.youtube.com/@vrwellnesschannel",
+            "https://www.youtube.com/@vrmediareligious",
+            "https://www.youtube.com/@vrshortstories"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vr-media.in/#website",
+          "name": "VR Media Network",
+          "url": "https://vr-media.in/",
+          "inLanguage": "en-IN",
+          "publisher": { "@id": "https://vr-media.in/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://vr-media.in/#webpage",
+          "url": "https://vr-media.in/",
+          "name": "VR Media Network | Chennai's Digital & Broadcast Media House",
+          "description": "VR Media Network, a Chennai, Tamil Nadu media house, runs YouTube channels in entertainment, food, faith, wellness and short stories.",
+          "inLanguage": "en-IN",
+          "isPartOf": { "@id": "https://vr-media.in/#website" },
+          "about": { "@id": "https://vr-media.in/#organization" }
+        }
+      ]
     }
     </script>
-    
+
     <!-- Google Fonts - Preload for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap">
-    
+
     <!-- Performance optimizations -->
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    
-    <title>VR Media Network – Creating Stories. Sharing Moments.</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <!-- Crawlable copy. React replaces this markup on load; it must stay in sync with src/App.js. -->
+    <div id="root">
+      <div class="min-h-screen bg-white text-black flex flex-col items-center px-4">
+        <main class="flex w-full flex-col items-center">
+          <h1 class="mt-20 text-center text-5xl md:text-7xl font-bold tracking-tight" style="font-family: Georgia, 'Times New Roman', serif">Meet VR Media Network,</h1>
+          <p class="mt-3 text-center text-base md:text-lg">VR Media Network is a media house network based in Chennai, Tamil Nadu, India. It runs YouTube channels in cinema and entertainment, food, faith, wellness and short stories. It is not related to virtual reality.</p>
+          <section class="mt-16 w-full max-w-3xl" aria-labelledby="channels-heading">
+            <h2 id="channels-heading" class="text-center text-2xl md:text-3xl font-bold">Our YouTube channels</h2>
+            <ul class="mt-6 grid gap-4 md:grid-cols-2">
+              <li class="rounded-xl bg-neutral-100 p-4"><h3 class="text-lg font-semibold"><a href="/network" class="underline">VR Media Network</a></h3><p class="text-sm">Cinema updates, celebrity interviews, travel vlogs and lifestyle content.</p></li>
+              <li class="rounded-xl bg-neutral-100 p-4"><h3 class="text-lg font-semibold"><a href="/kitchen" class="underline">VR Media Kitchen</a></h3><p class="text-sm">Delicious recipes, cooking tutorials and culinary adventures for food lovers.</p></li>
+              <li class="rounded-xl bg-neutral-100 p-4"><h3 class="text-lg font-semibold"><a href="/wellness" class="underline">VR Wellness</a></h3><p class="text-sm">Health, fitness and wellness content to help you live your best life.</p></li>
+              <li class="rounded-xl bg-neutral-100 p-4"><h3 class="text-lg font-semibold"><a href="/religious" class="underline">VR Religious</a></h3><p class="text-sm">Spiritual content, religious teachings and faith-based discussions that inspire and uplift.</p></li>
+              <li class="rounded-xl bg-neutral-100 p-4"><h3 class="text-lg font-semibold"><a href="/short-stories" class="underline">VR Short Stories</a></h3><p class="text-sm">Captivating short stories and creative narratives for story lovers.</p></li>
+            </ul>
+          </section>
+        </main>
+        <footer class="mt-16 mb-8 text-center text-sm text-neutral-600">
+          <p class="font-semibold text-black">VR Media Network</p>
+          <address class="not-italic">Chennai, Tamil Nadu, India</address>
+          <p><a href="/about" class="underline">About and press</a></p>
+        </footer>
+      </div>
+    </div>
   </body>
 </html>

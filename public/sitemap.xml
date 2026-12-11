@@ -1,44 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- VR Media Network sitemap: https://vr-media.in/sitemap.xml
+     Every URL here is a canonical, indexable page. Keep in sync with <link rel="canonical"> tags. -->
 <urlset
       xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- VR Media India Sitemap - Entertainment Portal -->
 
 <url>
   <loc>https://vr-media.in/</loc>
-  <lastmod>2025-01-27T10:00:00+00:00</lastmod>
-  <changefreq>daily</changefreq>
+  <lastmod>2026-12-11</lastmod>
+  <changefreq>weekly</changefreq>
   <priority>1.0</priority>
 </url>
 
 <url>
+  <loc>https://vr-media.in/about</loc>
+  <lastmod>2026-12-11</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
   <loc>https://vr-media.in/network</loc>
+  <lastmod>2026-12-11</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 
 <url>
   <loc>https://vr-media.in/kitchen</loc>
+  <lastmod>2026-12-11</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 
 <url>
   <loc>https://vr-media.in/wellness</loc>
+  <lastmod>2026-12-11</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 
 <url>
   <loc>https://vr-media.in/religious</loc>
+  <lastmod>2026-12-11</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 
 <url>
   <loc>https://vr-media.in/short-stories</loc>
+  <lastmod>2026-12-11</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>

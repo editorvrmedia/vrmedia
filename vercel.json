@@ -8,11 +8,6 @@
       "source": "/channels",
       "destination": "https://www.youtube.com/@VRMediaNetwork.Official",
       "permanent": false
-    },
-    {
-      "source": "/about",
-      "destination": "https://www.youtube.com/@VRMediaNetwork.Official",
-      "permanent": false
     }
   ],
   "headers": [
